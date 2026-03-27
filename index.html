@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Aniversário ❤️</title>
+
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: white;
+        padding: 20px;
+        overflow: hidden;
+    }
+
+    h1 {
+        margin-top: 30px;
+        font-size: 28px;
+    }
+
+    .mensagem {
+        margin-top: 20px;
+        font-size: 18px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .container {
+        margin-top: 40px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .gift {
+        display: inline-block;
+        width: 100px;
+        height: 100px;
+        margin: 15px;
+        background: white;
+        color: black;
+        border-radius: 15px;
+        line-height: 100px;
+        font-size: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .gift:hover {
+        transform: scale(1.1);
+    }
+
+    .revealed {
+        background: gold;
+        color: black;
+        font-size: 18px;
+        line-height: normal;
+        padding-top: 30px;
+    }
+
+    #mensagemFinal {
+        margin-top: 30px;
+        font-size: 20px;
+        display: none;
+    }
+
+    /* Corações */
+    .heart {
+        position: fixed;
+        top: -10px;
+        color: red;
+        animation: cair linear infinite;
+        font-size: 20px;
+    }
+
+    @keyframes cair {
+        to {
+            transform: translateY(100vh);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Feliz Aniversário, meu amor ❤️</h1>
+
+<div class="mensagem">
+Parabéns, amor! Feliz aniversário ❤️<br><br>
+
+Queria te parabenizar por mais um ano de vida e por todo o tempo que a gente passou juntos. Eu te amo cada vez mais, e a cada dia que passa esse amor só aumenta ainda mais.<br><br>
+
+Quero muito poder comemorar o seu aniversário pessoalmente no próximo ano. Você é uma pessoa muito especial pra mim.<br><br>
+
+Às vezes você fica brava 😅, mas eu amo o seu jeitinho mesmo assim.<br><br>
+
+Aproveita muito o seu dia, amor ❤️
+</div>
+
+<div class="container">
+    <div class="gift" onclick="escolher(0)">🎁</div>
+    <div class="gift" onclick="escolher(1)">🎁</div>
+    <div class="gift" onclick="escolher(2)">🎁</div>
+</div>
+
+<p id="mensagemFinal"></p>
+
+<script>
+// Valores
+let valores = ["R$ 30 💵", "R$ 50 💰", "R$ 80 💎"];
+let escolhido = false;
+
+function escolher(index) {
+    if (escolhido) return;
+
+    escolhido = true;
+    let gifts = document.getElementsByClassName("gift");
+
+    for (let i = 0; i < gifts.length; i++) {
+        gifts[i].classList.add("revealed");
+        gifts[i].innerHTML = valores[i];
+
+        if (i === index) {
+            gifts[i].style.background = "#00ff88";
+        }
+    }
+
+    document.getElementById("mensagemFinal").style.display = "block";
+    document.getElementById("mensagemFinal").innerText =
+        "Você escolheu: " + valores[index] + " ❤️";
+}
+
+// Corações caindo
+function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
